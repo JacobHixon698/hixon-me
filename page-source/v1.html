@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jacob Hixon | Games and Home Software</title>
+<meta name="claude:search" content="Personal landing page for hixon.me. Launches Jacob Hixon's games and game-night helpers (Scatterly, a Clue solver, a Phase 10 score tracker) and home software, with contact links. Tomato-red game table with illustrated cards, dice and tiles under a moving liquid glass drop.">
+<meta name="description" content="Jacob Hixon's games and game-night helpers: the Scatterly word game, a free Clue solver and a Phase 10 score tracker, plus the software he runs at home.">
+<link rel="canonical" href="https://hixon.me/">
+<meta name="theme-color" content="#d8301f" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#4a0f0b" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="hixon.me">
+<meta property="og:title" content="Jacob Hixon | Games and Home Software">
+<meta property="og:description" content="Scatterly, a Clue solver, a Phase 10 score tracker, and the software I run at home.">
+<meta property="og:url" content="https://hixon.me/">
+<meta property="og:image" content="https://hixon.me/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Playing cards, dice and letter tiles on a red table">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23d8301f'/%3E%3Cpath d='M19 14v36M45 14v36M19 32h26' stroke='%23fff' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","@id":"https://hixon.me/#site","url":"https://hixon.me/","name":"hixon.me","publisher":{"@id":"https://hixon.me/#jacob"}},
+{"@type":"Person","@id":"https://hixon.me/#jacob","name":"Jacob Hixon","url":"https://hixon.me/","email":"mailto:contact@hixon.me","sameAs":["https://www.linkedin.com/in/jacob-hixon/","https://github.com/JacobHixon698"]},
+{"@type":"ItemList","name":"Games","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Scatterly","url":"https://scatterly.hixon.me/"},
+{"@type":"ListItem","position":2,"name":"Clue Solver","url":"https://clue.hixon.me/"},
+{"@type":"ListItem","position":3,"name":"Phase 10 Score Tracker","url":"https://phase-10.hixon.me/"}]}]}
+</script>
+<style>
+:root{
+  color-scheme:light;
+  --table:#d8301f; --bg:#fff; --cell:#f4f1f0; --ink:#1d0705; --ink2:#6a514e; --line:#1d070520;
+  --glass:rgba(255,255,255,.66); --rim:rgba(255,255,255,.85); --hover:rgba(29,7,5,.08);
+  --blue:#1d3fe0; --yellow:#ffc93c; --pink:#ffb0c4;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  color-scheme:dark;
+  --table:#4a0f0b; --bg:#120403; --cell:#230b09; --ink:#fff4f2; --ink2:#d0b1ad; --line:#fff4f226;
+  --glass:rgba(34,9,7,.68); --rim:rgba(255,255,255,.28); --hover:rgba(255,255,255,.12);
+  --blue:#1a36bd; --yellow:#e9b024; --pink:#ec94ad;
+}}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --table:#4a0f0b; --bg:#120403; --cell:#230b09; --ink:#fff4f2; --ink2:#d0b1ad; --line:#fff4f226;
+  --glass:rgba(34,9,7,.68); --rim:rgba(255,255,255,.28); --hover:rgba(255,255,255,.12);
+  --blue:#1a36bd; --yellow:#e9b024; --pink:#ec94ad;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);overflow-x:clip;-webkit-font-smoothing:antialiased;
+  font:1.0625rem/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+h1,h2,h3,p,ul{margin:0;padding:0}
+ul{list-style:none}
+a{color:inherit;text-decoration:none}
+.i{flex:none;width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+h1,h2,h3{line-height:1.05;letter-spacing:-.028em;font-weight:700;text-wrap:balance}
+h2{font-size:clamp(2.1rem,4.6vw,3.25rem)}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.wrap{width:min(1240px,100%);margin-inline:auto;
+  padding-inline:max(20px,env(safe-area-inset-left)) max(20px,env(safe-area-inset-right))}
+.skip{position:absolute;left:-999px;z-index:30;background:var(--bg);padding:12px 18px;border-radius:12px}
+.skip:focus{left:16px;top:16px}
+svg.art{display:block;overflow:visible}
+
+/* Glass: only on the bar, the launcher and buttons */
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);
+  box-shadow:inset 0 1px 0 var(--rim),inset 0 0 0 .5px var(--rim),inset 0 -8px 14px -10px var(--rim),0 10px 34px rgba(29,7,5,.2)}
+
+nav{position:fixed;z-index:20;left:50%;translate:-50% 0;top:calc(16px + env(safe-area-inset-top));border-radius:99px;padding:5px;display:flex;gap:2px}
+nav a{display:flex;gap:8px;align-items:center;justify-content:center;min-height:44px;padding:0 20px 0 16px;border-radius:99px;font-weight:600;font-size:1rem;transition:background .2s}
+nav a:hover{background:var(--hover)}
+nav a[aria-current]{background:var(--hover)}
+
+.hero{position:relative;isolation:isolate;background:var(--table);color:#fff;min-height:min(100svh,900px);display:flex;overflow:clip}
+.hero>svg,.hero>canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hero>canvas{opacity:0}
+.gl .hero>canvas{opacity:1}
+.gl .hero>svg{visibility:hidden}
+.hero .wrap{display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding-block:clamp(110px,17vh,170px) 44px;pointer-events:none}
+.hero a{pointer-events:auto}
+h1{font-size:clamp(3.4rem,8.6vw,7.4rem);letter-spacing:-.045em;line-height:.92}
+.hero p{font-size:clamp(1.15rem,1.7vw,1.4rem);line-height:1.38;max-width:23em;margin-top:22px;font-weight:500}
+.tray{border-radius:34px;padding:12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;color:var(--ink)}
+.gl .tray{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+.tray a{display:flex;align-items:center;gap:14px;padding:12px;border-radius:24px;font-weight:650;line-height:1.2;transition:background .2s}
+.tray a:hover{background:var(--hover)}
+.app{flex:none;width:58px;height:58px;border-radius:15px;display:grid;place-items:center;overflow:hidden;box-shadow:inset 0 0 0 1px #ffffff2e}
+.app svg{width:100%;height:100%}
+
+section{padding-block:clamp(72px,10vw,128px)}
+.games{display:grid;grid-template-columns:7fr 5fr;gap:20px;margin-top:40px}
+.game{position:relative;overflow:hidden;border-radius:36px;min-height:310px;padding:32px;display:flex;flex-direction:column;align-items:flex-start;color:#1d0705;isolation:isolate}
+.game:first-child{grid-row:span 2;background:var(--blue);color:#fff}
+.game:nth-child(2){background:var(--yellow)}
+.game:nth-child(3){background:var(--pink)}
+.game h3{font-size:clamp(1.65rem,2.5vw,2.1rem)}
+.game:first-child h3{font-size:clamp(2.3rem,4.8vw,3.9rem)}
+.game p{margin-top:10px;max-width:17em;font-weight:500}
+.game:first-child p{font-size:1.2rem;line-height:1.4;max-width:19em}
+.game>svg{overflow:visible;position:absolute;z-index:-1;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.game:hover>svg{transform:translateY(-8px) rotate(-1.5deg)}
+.game:first-child>svg{width:96%;right:-4%;bottom:-3%}
+.game:not(:first-child)>svg{width:54%;max-width:270px;right:-3%;bottom:-9%}
+.pill{margin-top:auto;display:inline-flex;gap:9px;align-items:center;min-height:46px;padding:0 22px 0 17px;border-radius:99px;font-weight:650;
+  background:rgba(255,255,255,.5);color:#1d0705;-webkit-backdrop-filter:blur(12px) saturate(1.5);backdrop-filter:blur(12px) saturate(1.5);
+  box-shadow:inset 0 1px 0 #fff,inset 0 0 0 .5px #ffffffb0,0 6px 18px rgba(29,7,5,.14)}
+.game:first-child .pill{background:rgba(255,255,255,.86)}
+.next{display:flex;align-items:center;gap:28px;margin-top:20px;padding:24px 32px;border-radius:36px;background:var(--cell)}
+.next svg{flex:none;width:150px;height:84px}
+.next h3{font-size:1.4rem}
+.next p{color:var(--ink2);margin-top:6px}
+
+#tools{padding-top:0}
+#tools .wrap{display:grid;grid-template-columns:5fr 7fr;gap:32px 20px;align-items:start}
+.lede{color:var(--ink2);margin-top:16px;max-width:24em}
+.lock{display:flex;align-items:center;gap:8px;margin-top:16px;font-weight:600}
+.rack{display:block;width:min(200px,50%);margin-top:32px}
+.list{background:var(--cell);border-radius:36px;padding:10px}
+.list a{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:18px;align-items:center;padding:18px;border-radius:27px;transition:background .2s}
+.list a:hover{background:var(--hover)}
+.list li+li{border-top:1px solid var(--line)}
+.list strong{display:block;font-size:1.25rem;letter-spacing:-.015em;line-height:1.25}
+.list span{color:var(--ink2)}
+.chev{width:12px;height:20px;fill:none;stroke:var(--ink2);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+
+#contact{background:var(--table);color:#fff;position:relative;overflow:clip;padding-bottom:0}
+#contact .wrap{position:relative}
+.deal{position:absolute;right:max(20px,calc(50vw - 610px));top:clamp(50px,6vw,84px);width:clamp(250px,29vw,390px)}
+@media (max-width:1000px){.deal{display:none}}
+.mail{display:inline-block;font-size:clamp(1.75rem,5.6vw,4.700rem);font-weight:700;letter-spacing:-.045em;line-height:1.1;margin-top:18px;text-decoration:underline;text-decoration-thickness:.05em;text-underline-offset:.14em;text-decoration-color:#ffffff70}
+.mail:hover{text-decoration-color:#fff}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.acts a,.acts button{font:inherit;font-weight:650;color:var(--ink);border:0;cursor:pointer;min-height:50px;padding:0 24px 0 19px;gap:10px;border-radius:99px;display:inline-flex;align-items:center}
+footer{margin-top:clamp(64px,9vw,110px);padding-block:22px 28px;border-top:1px solid #ffffff40;font-size:.9rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px}
+
+@media (max-width:860px){
+  .tray{grid-template-columns:repeat(4,minmax(0,1fr));padding:12px 8px}
+  .tray a{flex-direction:column;gap:8px;padding:8px 2px;font-size:.8125rem;text-align:center}
+  .games,#tools .wrap{grid-template-columns:minmax(0,1fr)}
+  .game:first-child{min-height:520px}
+  .rack{display:none}
+}
+@media (max-width:600px){
+  nav{top:auto;bottom:calc(14px + env(safe-area-inset-bottom))}
+  nav a{padding:0 14px 0 11px;gap:6px}
+  .hero{min-height:min(100svh,820px)}
+  .hero .wrap{padding-block:64px 96px}
+  .game{padding:26px;border-radius:30px;min-height:290px}
+  .game:first-child{min-height:470px}
+  .next{padding:22px 26px;gap:18px;border-radius:30px}
+  .next svg{width:84px;height:64px}
+  .list a{padding:14px 12px;gap:14px}
+  footer{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){:root,:root:not([data-theme=light]){--glass:var(--bg);--rim:var(--ink2)}.pill{background:#fff!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#games">Skip to games</a>
+<nav class="glass" aria-label="Sections"><a href="#games"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-die"/></svg>Games</a><a href="#tools"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tool"/></svg>Tools</a><a href="#contact"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mail"/></svg>Contact</a></nav>
+
+<main>
+<header class="hero" id="top">
+<svg class="scene" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 820" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+<defs>
+  <g id="sheet"><rect x="-74" y="-112" width="150" height="230" rx="20" fill="#1d0705" opacity=".2" transform="translate(6 12)"/><rect x="-75" y="-112" width="150" height="224" rx="18" fill="#fff"/></g>
+  <g id="c7"><use href="#sheet"/><g fill="#1d3fe0" font-family="ui-rounded,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif" font-weight="800"><text y="45" font-size="128" text-anchor="middle">7</text><text x="-60" y="-78" font-size="30">7</text><text x="-60" y="-78" font-size="30" transform="rotate(180)">7</text></g></g>
+  <g id="c10"><use href="#sheet"/><g fill="#d8301f" font-family="ui-rounded,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif" font-weight="800"><text y="42" font-size="112" letter-spacing="-8" x="-4" text-anchor="middle">10</text><text x="-62" y="-78" font-size="30">10</text><text x="-62" y="-78" font-size="30" transform="rotate(180)">10</text></g></g>
+  <g id="cs"><use href="#sheet"/><path d="M0-62C22-26 58-10 58 24 58 52 24 60 8 38 8 58 14 68 24 76H-24C-14 68-8 58-8 38-24 60-58 52-58 24-58-10-22-26 0-62Z" fill="#1d0705"/></g>
+  <g id="die"><ellipse cx="14" cy="66" rx="84" ry="30" fill="#1d0705" opacity=".2"/>
+    <g transform="matrix(.65 .37 -.65 .37 0 -75)"><rect width="101" height="101" rx="9" fill="#fff"/><g fill="#1d0705"><circle cx="26" cy="26" r="10"/><circle cx="75" cy="75" r="10"/><circle cx="26" cy="75" r="10"/><circle cx="75" cy="26" r="10"/><circle cx="50" cy="50" r="10"/></g></g>
+    <g transform="matrix(.65 .37 0 .75 -65 -38)"><rect width="101" height="101" rx="9" fill="#ffd9e2"/><g fill="#1d0705"><circle cx="27" cy="27" r="10"/><circle cx="74" cy="74" r="10"/></g></g>
+    <g transform="matrix(.65 -.37 0 .75 0 -1)"><rect width="101" height="101" rx="9" fill="#ffb0c4"/><g fill="#1d0705"><circle cx="50" cy="50" r="10"/><circle cx="25" cy="25" r="10"/><circle cx="75" cy="75" r="10"/></g></g></g>
+  <g id="tile"><rect x="-62" y="-50" width="132" height="132" rx="26" fill="#1d0705" opacity=".2"/><rect x="-66" y="-56" width="132" height="132" rx="26" fill="#d68f06"/><rect x="-66" y="-68" width="132" height="130" rx="26" fill="#ffc93c"/></g>
+  <g id="tS"><use href="#tile"/><text y="32" font-size="100" text-anchor="middle" fill="#1d0705" font-family="ui-rounded,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif" font-weight="800">S</text></g>
+  <g id="tA"><use href="#tile"/><text y="32" font-size="100" text-anchor="middle" fill="#1d0705" font-family="ui-rounded,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif" font-weight="800">A</text></g>
+  <g id="pawn"><ellipse cx="14" cy="92" rx="72" ry="20" fill="#1d0705" opacity=".2"/><path d="M-60 86C-60 58-26 44-20-18H20C26 44 60 58 60 86 60 104-60 104-60 86Z" fill="#1d3fe0"/><ellipse cy="-20" rx="34" ry="10" fill="#1530b4"/><circle cy="-58" r="42" fill="#1d3fe0"/><circle cx="-14" cy="-73" r="11" fill="#8fa2ff"/></g>
+  <g id="lens"><path d="M48 54 104 116" stroke="#1d0705" stroke-width="30" stroke-linecap="round"/><path d="M62 69 102 114" stroke="#d8301f" stroke-width="18" stroke-linecap="round"/><circle r="68" fill="#fff" fill-opacity=".55" stroke="#1d0705" stroke-width="16"/><path d="M-40-14A44 44 0 0 1-8-42" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/></g>
+  <g id="pencil"><rect x="-126" y="-8" width="244" height="34" rx="6" fill="#1d0705" opacity=".18"/><path d="M-130-17H84V17H-130Z" fill="#ffc93c"/><path d="M-130 5H84V17H-130Z" fill="#d68f06"/><path d="M84-17 132 0 84 17Z" fill="#ffe7cf"/><path d="M115-6 132 0 115 6Z" fill="#1d0705"/><path d="M-130-17h-22a12 12 0 0 0-12 12V5a12 12 0 0 0 12 12h22Z" fill="#ffb0c4"/><path d="M-134-17h16V17h-16Z" fill="#fff"/></g>
+  <g id="chk"><ellipse cx="8" cy="24" rx="70" ry="38" fill="#1d0705" opacity=".2"/><path d="M-66 0V18A66 36 0 0 0 66 18V0Z" fill="#1d0705"/><ellipse rx="66" ry="36" fill="#472722"/><ellipse rx="46" ry="24" fill="none" stroke="#1d0705" stroke-width="5"/></g>
+  <g id="chp"><ellipse cx="8" cy="24" rx="70" ry="38" fill="#1d0705" opacity=".2"/><path d="M-66 0V18A66 36 0 0 0 66 18V0Z" fill="#e27c98"/><ellipse rx="66" ry="36" fill="#ffb0c4"/><ellipse rx="46" ry="24" fill="none" stroke="#e27c98" stroke-width="5"/></g>
+  <g id="watch"><circle cx="8" cy="14" r="92" fill="#1d0705" opacity=".2"/><rect x="-13" y="-122" width="26" height="34" rx="6" fill="#1d0705"/><rect x="-24" y="-134" width="48" height="20" rx="8" fill="#d8301f"/><circle r="92" fill="#1d0705"/><circle r="74" fill="#fff"/><path d="M0 0V-74A74 74 0 0 1 70 24Z" fill="#ffb0c4"/><path d="M0-52V0L34 12" fill="none" stroke="#1d0705" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g id="notes"><rect x="-84" y="-104" width="180" height="228" rx="16" fill="#1d0705" opacity=".18"/><rect x="-92" y="-114" width="180" height="228" rx="16" fill="#fff"/><path d="M-72-72H-6M-72-32H-22M-72 8H-2M-72 48H-28M-72 88H-12" stroke="#1d0705" stroke-width="9" stroke-linecap="round"/><path d="M22-80 38-64M38-80 22-64M54-34l7 8 13-16M22 0 38 16M38 0 22 16M54 46l7 8 13-16M22 80 38 96M38 80 22 96" fill="none" stroke="#d8301f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g id="rack"><ellipse cx="150" cy="292" rx="150" ry="22" fill="#1d0705" opacity=".14"/><rect x="20" y="10" width="260" height="280" rx="30" fill="#1d3fe0"/><g fill="#1530b4"><rect x="42" y="34" width="216" height="66" rx="16"/><rect x="42" y="117" width="216" height="66" rx="16"/><rect x="42" y="200" width="216" height="66" rx="16"/></g><g fill="#ffc93c"><circle cx="72" cy="67" r="10"/><circle cx="72" cy="150" r="10"/></g><circle cx="102" cy="67" r="10" fill="#ffb0c4"/><circle cx="102" cy="150" r="10" fill="#ffb0c4"/><circle cx="72" cy="233" r="10" fill="#ffb0c4"/><circle cx="102" cy="233" r="10" fill="#ffc93c"/><path d="M150 67h82M150 150h82M150 233h82" stroke="#8fa2ff" stroke-width="10" stroke-linecap="round" stroke-dasharray="1 20"/></g>
+  <g id="i-die"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M8.5 8.5h.01M15.5 15.5h.01M12 12h.01" stroke-width="2.8"/></g>
+  <g id="i-tool"><rect x="3.5" y="4" width="17" height="6.8" rx="2.4"/><rect x="3.5" y="13.2" width="17" height="6.8" rx="2.4"/><path d="M7.5 7.4h.01M7.5 16.6h.01M12.5 7.4h4M12.5 16.6h4"/></g>
+  <g id="i-mail"><rect x="2.8" y="5" width="18.4" height="14" rx="3.5"/><path d="m4 7.5 8 6 8-6"/></g>
+  <g id="i-play"><path d="M7.5 5v14l11-7Z" fill="currentColor"/></g>
+  <g id="i-find"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></g>
+  <g id="i-score"><rect x="4.5" y="3.5" width="15" height="17" rx="3.5"/><path d="M8.5 8.5h7M8.5 12.5h7M8.5 16.5h3"/></g>
+  <g id="i-copy"><rect x="8.5" y="8.5" width="12" height="12" rx="3.2"/><path d="M15.500 5.500a2.500 2.500 0 0 0-2.500-2H6.500a3 3 0 0 0-3 3V13a2.500 2.500 0 0 0 2 2.500"/></g>
+  <g id="i-lock"><rect x="4.500" y="10.500" width="15" height="10" rx="3"/><path d="M8 10.500V7.500a4 4 0 0 1 8 0v3"/></g>
+  <g id="i-in"><rect x="3" y="3" width="18" height="18" rx="4.500"/><path d="M7.800 11v5.500M7.800 7.700h.01M11.600 16.500V11M11.600 13.500c0-3.300 4.800-3.300 4.800 0v3"/></g>
+  <g id="i-gh"><path transform="scale(1.5)" stroke="none" fill="currentColor" d="M8 0C3.580 0 0 3.580 0 8c0 3.540 2.290 6.530 5.470 7.590.4.070.550-.170.550-.380 0-.190-.010-.820-.010-1.490-2.010.370-2.530-.490-2.690-.940-.090-.230-.480-.940-.820-1.130-.280-.150-.680-.520-.010-.530.630-.010 1.080.580 1.230.820.720 1.210 1.870.870 2.330.660.070-.520.280-.870.510-1.070-1.780-.200-3.640-.890-3.640-3.950 0-.870.310-1.590.820-2.150-.080-.200-.360-1.020.080-2.120 0 0 .670-.210 2.200.820.640-.180 1.320-.270 2-.270s1.360.090 2 .270c1.530-1.040 2.200-.820 2.200-.820.440 1.100.160 1.920.080 2.120.510.560.820 1.270.820 2.150 0 3.070-1.870 3.750-3.650 3.950.290.250.540.730.540 1.480 0 1.070-.010 1.930-.010 2.200 0 .210.150.460.550.380A8.010 8.010 0 0 0 16 8c0-4.420-3.580-8-8-8Z"/></g>
+</defs>
+<g class="wide">
+  <g fill="none" stroke="#1d0705" stroke-opacity=".09" stroke-width="46"><circle cx="1050" cy="400" r="235"/><circle cx="1050" cy="400" r="400"/><circle cx="1050" cy="400" r="565"/></g>
+  <use href="#cs" transform="translate(872 366) rotate(-24) scale(1.28)"/>
+  <use href="#c7" transform="translate(1010 318) rotate(-7) scale(1.28)"/>
+  <use href="#c10" transform="translate(1152 340) rotate(11) scale(1.28)"/>
+  <use href="#die" transform="translate(1336 520) scale(1.2)"/>
+  <use href="#tS" transform="translate(1322 190) rotate(14) scale(1.05)"/>
+  <use href="#pawn" transform="translate(1168 588) scale(1.12)"/>
+  <use href="#chk" transform="translate(956 650) scale(1.1)"/><use href="#chp" transform="translate(956 620) scale(1.1)"/>
+  <use href="#pencil" transform="translate(640 676) rotate(-16) scale(1.1)"/>
+  <use href="#tA" transform="translate(330 712) rotate(-12)"/>
+</g>
+<g class="tall" display="none">
+  <g fill="none" stroke="#1d0705" stroke-opacity=".09" stroke-width="30"><circle cx="230" cy="440" r="130"/><circle cx="230" cy="440" r="235"/><circle cx="230" cy="440" r="340"/></g>
+  <use href="#cs" transform="translate(112 440) rotate(-22) scale(.78)"/>
+  <use href="#c7" transform="translate(196 412) rotate(-6) scale(.78)"/>
+  <use href="#c10" transform="translate(284 424) rotate(11) scale(.78)"/>
+  <use href="#tS" transform="translate(348 326) rotate(14) scale(.6)"/>
+  <use href="#die" transform="translate(338 556) scale(.72)"/>
+  <use href="#pawn" transform="translate(222 570) scale(.66)"/>
+  <use href="#chk" transform="translate(74 600) scale(.66)"/><use href="#chp" transform="translate(74 582) scale(.66)"/>
+</g>
+</svg>
+<canvas aria-hidden="true"></canvas>
+<div class="wrap">
+  <div><h1>Jacob<br>Hixon</h1><p>Games and game-night helpers, plus the software I run at home.</p></div>
+  <div class="tray glass">
+    <a href="https://scatterly.hixon.me/"><span class="app" style="background:#1d3fe0"><svg viewBox="-100 -100 200 200" aria-hidden="true"><use href="#tS" transform="translate(0 0) rotate(-8)"/></svg></span>Scatterly</a>
+    <a href="https://clue.hixon.me/"><span class="app" style="background:#ffc93c"><svg viewBox="-125 -115 270 270" aria-hidden="true"><use href="#lens"/></svg></span>Clue Solver</a>
+    <a href="https://phase-10.hixon.me/"><span class="app" style="background:#ffb0c4"><svg viewBox="-150 -150 300 300" aria-hidden="true"><use href="#c10" transform="rotate(9)"/></svg></span>Phase 10</a>
+    <a href="https://sure.hixon.me/"><span class="app" style="background:#1d0705"><svg viewBox="0 0 58 58" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" aria-hidden="true"><path d="M17 40V31M29 40V24"/><path d="M41 40V16" stroke="#ffc93c"/></svg></span>Sure</a>
+  </div>
+</div>
+</header>
+
+<section id="games"><div class="wrap">
+  <h2>Games</h2>
+  <div class="games">
+    <a class="game" href="https://scatterly.hixon.me/"><h3>Scatterly</h3><p>Pick a letter and race the clock. A party word game for phones, paper, or both.</p>
+      <svg viewBox="0 0 640 430" aria-hidden="true"><use href="#pencil" transform="translate(330 372) rotate(-10) scale(1)"/><use href="#watch" transform="translate(300 190) scale(1.05) rotate(-8)"/><use href="#tS" transform="translate(478 130) rotate(12) scale(1.3)"/><use href="#tA" transform="translate(500 312) rotate(-9) scale(1.3)"/></svg>
+      <span class="pill"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg>Play Scatterly</span></a>
+    <a class="game" href="https://clue.hixon.me/"><h3>Clue Solver</h3><p>A detective sheet that works out who holds which card.</p>
+      <svg viewBox="0 0 300 280" aria-hidden="true"><use href="#notes" transform="translate(170 142) rotate(8)"/><use href="#lens" transform="translate(92 150) scale(.8)"/></svg>
+      <span class="pill"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-find"/></svg>Open Solver</span></a>
+    <a class="game" href="https://phase-10.hixon.me/"><h3>Phase 10 Score Tracker</h3><p>Keeps everyone’s score, so nobody needs the notepad.</p>
+      <svg viewBox="0 0 300 280" aria-hidden="true"><use href="#c7" transform="translate(84 168) rotate(-20) scale(.94)"/><use href="#c10" transform="translate(206 150) rotate(9) scale(.94)"/></svg>
+      <span class="pill"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-score"/></svg>Keep Score</span></a>
+  </div>
+  <div class="next"><svg viewBox="0 0 270 150" aria-hidden="true"><use href="#die" transform="translate(76 74) scale(.85)"/><use href="#chk" transform="translate(194 100) scale(.95)"/><use href="#chp" transform="translate(194 72) scale(.95)"/></svg>
+    <div><h3>Up next</h3><p>Classic games to play in the browser, then party games of our own.</p></div></div>
+</div></section>
+
+<section id="tools"><div class="wrap">
+  <div><h2>Tools</h2><p class="lede">The homelab: a server at my house and the software I run on it.</p><p class="lock"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"/></svg>Private, behind a sign-in</p><svg class="rack" viewBox="0 0 300 316" aria-hidden="true"><use href="#rack"/></svg></div>
+  <ul class="list">
+    <li><a href="https://sure.hixon.me/" rel="nofollow"><span class="app" style="background:#1d0705"><svg viewBox="0 0 58 58" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" aria-hidden="true"><path d="M17 40V31M29 40V24"/><path d="M41 40V16" stroke="#ffc93c"/></svg></span><span><strong style="color:var(--ink)">Sure</strong>Budget and personal finance</span><svg class="chev" viewBox="0 0 12 20" aria-hidden="true"><path d="m2 2 8 8-8 8"/></svg></a></li>
+    <li><a href="https://proxmox.hixon.me/" rel="nofollow"><span class="app" style="background:#1d3fe0"><svg viewBox="0 0 58 58" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" aria-hidden="true"><rect x="14" y="15" width="30" height="12" rx="4"/><rect x="14" y="31" width="30" height="12" rx="4"/><path d="M21 21h.1M21 37h.1M30 21h7M30 37h7"/></svg></span><span><strong style="color:var(--ink)">Proxmox</strong>Virtual machines and containers</span><svg class="chev" viewBox="0 0 12 20" aria-hidden="true"><path d="m2 2 8 8-8 8"/></svg></a></li>
+    <li><a href="https://pi-hole.hixon.me/" rel="nofollow"><span class="app" style="background:#c92818"><svg viewBox="0 0 58 58" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M29 13l14 5v10c0 9-6 14-14 18-8-4-14-9-14-18V18Z"/><path d="m23 29 5 5 8-10"/></svg></span><span><strong style="color:var(--ink)">Pi-hole</strong>Ad blocking for the home network</span><svg class="chev" viewBox="0 0 12 20" aria-hidden="true"><path d="m2 2 8 8-8 8"/></svg></a></li>
+  </ul>
+</div></section>
+</main>
+
+<section id="contact"><svg class="deal" viewBox="0 0 420 420" aria-hidden="true"><use href="#cs" transform="translate(130 190) rotate(-18) scale(1.1)"/><use href="#c7" transform="translate(250 170) rotate(8) scale(1.1)"/><use href="#die" transform="translate(330 320) scale(.95)"/></svg><div class="wrap">
+  <h2>Contact</h2>
+  <a class="mail" href="mailto:contact@hixon.me">contact@hixon.me</a>
+  <div class="acts"><button class="glass" id="copy" type="button" ><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-copy"/></svg><span aria-live="polite">Copy Email</span></button><a class="glass" href="https://www.linkedin.com/in/jacob-hixon/" rel="me"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-in"/></svg>LinkedIn</a><a class="glass" href="https://github.com/JacobHixon698" rel="me"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gh"/></svg>GitHub</a></div>
+  <footer><span>© 2026 Jacob Hixon</span><span>Clue and Phase 10 are trademarks of their owners. These are unofficial companions.</span></footer>
+</div></section>
+
+<script>
+{
+const $=s=>document.querySelector(s), root=document.documentElement;
+
+// Copy button
+$('#copy').addEventListener('click',async e=>{
+  const b=e.currentTarget.querySelector('span');
+  try{await navigator.clipboard.writeText('contact@hixon.me');b.textContent='Copied'}catch{b.textContent='Select the address above'}
+  setTimeout(()=>b.textContent='Copy Email',2000);
+});
+
+// Highlight the current section in the bar
+const spy=new IntersectionObserver(es=>es.forEach(e=>{
+  const a=$(`nav a[href="#${e.target.id}"]`);
+  e.isIntersecting?a?.setAttribute('aria-current','true'):a?.removeAttribute('aria-current');
+}),{rootMargin:'-50% 0px -49% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>spy.observe(s));
+
+// Choose the wide or tall arrangement of the table
+const hero=$('.hero'), scene=$('.scene'), canvas=$('.hero canvas'), tray=$('.tray');
+function arrange(){
+  const w=hero.clientWidth,h=hero.clientHeight,tall=w<=600,k=Math.min(.95,w/860);
+  // Squarish windows: the pieces sit below the name instead of beside it
+  const below=`${1440-w/k} ${170-h*.46/k} ${w/k} ${h/k}`;
+  scene.setAttribute('viewBox',tall?'0 0 400 760':w/h<1.5?below:'0 0 1440 820');
+  scene.setAttribute('preserveAspectRatio',tall?'xMidYMid slice':'xMaxYMid slice');
+  $('.wide').setAttribute('display',tall?'none':'inline');
+  $('.tall').setAttribute('display',tall?'inline':'none');
+}
+arrange();
+
+// Liquid glass: the table is a texture, and this shader bends it through the launcher and a drop.
+// Without WebGL2 the SVG table and the CSS glass stay as they are.
+const FRAG=`#version 300 es
+precision highp float;
+uniform sampler2D T; uniform vec2 R; uniform float D,K; uniform vec4 B; uniform vec3 P,Q; uniform vec4 C;
+out vec4 o;
+float box(vec2 p){vec2 h=B.zw*.5,q=abs(p-B.xy-h)-h+34.;return length(max(q,0.))+min(max(q.x,q.y),0.)-34.;}
+float smin(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return min(a,b)-h*h*k*.25;}
+float drop(vec2 p){return smin(length(p-P.xy)-P.z,length(p-Q.xy)-Q.z,60.);}
+float sd(vec2 p){return smin(box(p),drop(p),46.);}
+vec3 tx(vec2 p,float l){return textureLod(T,clamp(p/R,.001,.999),l).rgb;}
+vec3 soft(vec2 p,float r,float l){vec3 c=tx(p,l)*2.;for(int i=0;i<8;i++){float a=float(i)*.7854;c+=tx(p+vec2(cos(a),sin(a))*r*(i%2==0?1.:.55),l);}return c/10.;}
+void main(){
+  vec2 p=vec2(gl_FragCoord.x,R.y*D-gl_FragCoord.y)/D;
+  vec3 bg=tx(p,0.);
+  float d=sd(p);
+  float sh=smoothstep(34.,-10.,sd(p-vec2(0.,14.)));
+  bg*=1.-.2*sh;
+  if(d>1.){o=vec4(bg,1.);return;}
+  vec2 n=normalize(vec2(sd(p+vec2(1,0))-sd(p-vec2(1,0)),sd(p+vec2(0,1))-sd(p-vec2(0,1)))+1e-5);
+  float w=smoothstep(-26.,26.,drop(p)-box(p));            // 0 in the drop, 1 in the launcher
+  float bev=mix(P.z*.62,20.,w), e=clamp(-d/bev,0.,1.);
+  float bend=1.-sqrt(1.-pow(1.-e,2.));                    // curved rim, like a poured edge
+  vec2 q=mix(P.xy+(p-P.xy)*.8,p,w);
+  float s=mix(62.,46.,w)*bend, f=log2(D)+mix(0.,2.6,w);
+  vec3 c;
+  if(w<.5&&K<.9){c=vec3(tx(q-n*s*1.12,f).r,tx(q-n*s,f).g,tx(q-n*s*.88,f).b);}
+  else c=soft(q-n*s,12.,f);
+  if(w>.4&&w<.6)c=mix(vec3(tx(q-n*s,f)),soft(q-n*s,12.,f),(w-.4)*5.);
+  c=mix(c,C.rgb,mix(.07,K,w));
+  float l=dot(n,normalize(vec2(-.6,-.8)));
+  float rim=smoothstep(3.2,.4,-d)*(.25+.75*pow(abs(l),2.));
+  float glow=bend*bend*(.10+.34*max(l,0.)+.16*max(-l,0.));
+  c+=(rim*.85+glow)*mix(1.,C.a,w*.6);
+  vec2 g=(p-P.xy)/P.z-vec2(-.34,-.44);
+  c+=(1.-w)*.5*smoothstep(.2,.0,length(g*vec2(1.,1.5)));
+  o=vec4(mix(bg,c,smoothstep(1.,-.5,d)),1.);
+}`;
+const gl=canvas.getContext('webgl2',{antialias:false,alpha:false});
+const still=matchMedia('(prefers-reduced-motion:reduce)');
+if(gl){
+  const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);return x};
+  const pr=gl.createProgram();
+  gl.attachShader(pr,sh(gl.VERTEX_SHADER,`#version 300 es
+void main(){gl_Position=vec4(vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.,0,1);}`));
+  gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FRAG));
+  gl.linkProgram(pr);
+  if(gl.getProgramParameter(pr,gl.LINK_STATUS)){
+    gl.useProgram(pr);
+    const U=n=>gl.getUniformLocation(pr,n), u={R:U('R'),D:U('D'),K:U('K'),B:U('B'),P:U('P'),Q:U('Q'),C:U('C')};
+    gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+    for(const [k,v] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);
+    let W=0,H=0,D=1,ready=false,seen=true,raf=0,last=0,pointer=null,job=0;
+    const head={x:0,y:0,vx:0,vy:0}, tail={x:0,y:0,vx:0,vy:0};
+    const home=t=>W<=600?{x:W*(.5+.3*Math.sin(t*.42)),y:H*(.585+.07*Math.sin(t*.67))}
+                        :{x:W*(.76+.13*Math.sin(t*.34)),y:H*(.47+.2*Math.sin(t*.53))};
+    const spring=(o,t,k,c,dt)=>{o.vx+=((t.x-o.x)*k-o.vx*c)*dt;o.vy+=((t.y-o.y)*k-o.vy*c)*dt;o.x+=o.vx*dt;o.y+=o.vy*dt};
+    const draw=()=>{
+      const b=tray.getBoundingClientRect(),h=hero.getBoundingClientRect(),r=W<=600?44:Math.min(92,W*.066);
+      gl.uniform4f(u.B,b.left-h.left,b.top-h.top,b.width,b.height);
+      gl.uniform3f(u.P,head.x,head.y,r);gl.uniform3f(u.Q,tail.x,tail.y,r*.62);
+      gl.drawArrays(gl.TRIANGLES,0,3);
+    };
+    const tick=now=>{
+      raf=0;
+      const dt=Math.min((now-last)/1000||.016,.033);last=now;
+      const t=pointer||home(now/1000);
+      for(let i=0;i<2;i++){spring(head,t,pointer?90:14,pointer?15:7,dt/2);spring(tail,head,46,9,dt/2)}
+      draw();go();
+    };
+    const go=()=>{if(ready&&seen&&!still.matches&&!raf)raf=requestAnimationFrame(tick)};
+    const paint=async()=>{
+      const id=++job;arrange();
+      const w=hero.clientWidth,h=hero.clientHeight,d=Math.min(devicePixelRatio||1,2);
+      const copy=scene.cloneNode(true);copy.setAttribute('width',w*d);copy.setAttribute('height',h*d);
+      copy.querySelector(w<=600?'.wide':'.tall').remove();
+      const img=new Image();img.src='data:image/svg+xml,'+encodeURIComponent(new XMLSerializer().serializeToString(copy));
+      try{await img.decode()}catch{return}
+      if(id!==job)return;
+      const c=document.createElement('canvas');c.width=w*d;c.height=h*d;
+      const x=c.getContext('2d');x.fillStyle=getComputedStyle(hero).backgroundColor;x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);gl.generateMipmap(gl.TEXTURE_2D);
+      const moved=w!==W;W=w;H=h;D=d;canvas.width=c.width;canvas.height=c.height;gl.viewport(0,0,c.width,c.height);
+      const dark=getComputedStyle(root).colorScheme==='dark';
+      const solid=matchMedia('(prefers-reduced-transparency:reduce),(prefers-contrast:more)').matches;
+      gl.uniform2f(u.R,W,H);gl.uniform1f(u.D,D);gl.uniform1f(u.K,solid?.96:.62);
+      dark?gl.uniform4f(u.C,.13,.035,.027,.45):gl.uniform4f(u.C,1,1,1,1);
+      if(moved||still.matches){const p=home(1.2);Object.assign(head,p,{vx:0,vy:0});Object.assign(tail,{x:p.x-20,y:p.y+30,vx:0,vy:0})}
+      draw();ready=true;root.classList.add('gl');go();
+    };
+    const at=e=>{const h=hero.getBoundingClientRect();pointer={x:e.clientX-h.left,y:e.clientY-h.top}};
+    hero.addEventListener('pointermove',at);hero.addEventListener('pointerdown',at);
+    for(const n of ['pointerleave','pointercancel'])hero.addEventListener(n,()=>pointer=null);
+    const sight=new IntersectionObserver(e=>{seen=e[0].isIntersecting;go()});sight.observe(hero);
+    let wait;const size=new ResizeObserver(()=>{clearTimeout(wait);wait=setTimeout(paint,W?120:0)});size.observe(hero);
+    const theme=new MutationObserver(paint);theme.observe(root,{attributeFilter:['data-theme']});
+    for(const q of ['(prefers-color-scheme:dark)','(prefers-contrast:more)','(prefers-reduced-motion:reduce)'])matchMedia(q).addEventListener('change',paint);
+    canvas.addEventListener('webglcontextlost',()=>{ready=false;root.classList.remove('gl')});
+  }
+}
+}
+</script>
+</body>
+</html>

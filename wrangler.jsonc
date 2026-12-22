@@ -1,0 +1,14 @@
+{
+  "name": "hixon-me",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-22",
+  "assets": {
+    "directory": "./site",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": { "enabled": true, "traces": { "enabled": true } }
+  // Optional secrets, only needed if the dots stay hidden: ACCESS_CLIENT_ID and ACCESS_CLIENT_SECRET
+  // The hixon.me domain is not attached yet. That is the go-live step.
+}
